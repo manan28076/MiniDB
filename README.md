@@ -257,13 +257,40 @@ MiniDB/
 └── README.md
 ```
 
+## Performance Benchmarks
+
+MiniDB includes reproducible Release-mode benchmarks
+for indexing, database throughput, latency and caching.
+
+| Benchmark | Measured Result |
+|---|---:|
+| B+ Tree vs linear search (100K records) | 77.26x faster |
+| GET throughput (64-page buffer pool) | 212K ops/sec |
+| GET throughput (2,048-page buffer pool) | 1.54M ops/sec |
+| Buffer pool throughput improvement | 6.98x |
+| Logical disk-manager read reduction | ~99.1% |
+| Best measured P99 GET latency | 2 us |
+| WAL-synchronized INSERT throughput | 1,266 ops/sec |
+
+The buffer pool comparison uses a 1-page baseline
+and a 2,000-record uniform random workload.
+
+All completed benchmarks passed correctness checks.
+
+These are local, workload-specific measurements,
+not production performance guarantees.
+
+See the [Performance Benchmark Report](docs/BENCHMARKS.md)
+for methodology, complete results, limitations and
+reproduction instructions.
+
 ---
 ## Technical Documentation
 
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Engineering Design Decisions](docs/DESIGN_DECISIONS.md)
 - [Testing and Correctness Verification](docs/TESTING.md)
-
+- [Performance Benchmarks](docs/BENCHMARKS.md)
 ---
 
 Additional testing documentation will be available

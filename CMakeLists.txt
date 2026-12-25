@@ -508,3 +508,67 @@ set_tests_properties(
     StressTests
     PROPERTIES TIMEOUT 300
 )
+# ========================================
+# Performance Benchmarks
+# ========================================
+
+add_executable(benchmark_index
+    benchmarks/benchmark_index.cpp
+    src/index/bplus_tree.cpp
+)
+
+target_include_directories(benchmark_index PRIVATE include)
+add_executable(benchmark_throughput
+    benchmarks/benchmark_throughput.cpp
+
+    src/engine/database_engine.cpp
+
+    src/storage/disk_manager.cpp
+    src/storage/page.cpp
+    src/storage/record.cpp
+    src/storage/record_store.cpp
+
+    src/index/bplus_tree.cpp
+
+    src/buffer/lru_replacer.cpp
+    src/buffer/buffer_pool_manager.cpp
+
+    src/wal/log_record.cpp
+    src/wal/wal_manager.cpp
+    src/wal/recovery_manager.cpp
+)
+
+target_include_directories(
+    benchmark_throughput PRIVATE include
+)
+
+target_link_libraries(
+    benchmark_throughput PRIVATE Threads::Threads
+)
+add_executable(benchmark_buffer_pool
+    benchmarks/benchmark_buffer_pool.cpp
+
+    src/engine/database_engine.cpp
+
+    src/storage/disk_manager.cpp
+    src/storage/page.cpp
+    src/storage/record.cpp
+    src/storage/record_store.cpp
+
+    src/index/bplus_tree.cpp
+
+    src/buffer/lru_replacer.cpp
+    src/buffer/buffer_pool_manager.cpp
+
+    src/wal/log_record.cpp
+    src/wal/wal_manager.cpp
+    src/wal/recovery_manager.cpp
+)
+
+target_include_directories(
+    benchmark_buffer_pool PRIVATE include
+)
+
+target_link_libraries(
+    benchmark_buffer_pool PRIVATE Threads::Threads
+)
